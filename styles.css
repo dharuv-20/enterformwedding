@@ -34,10 +34,12 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
   margin: 0;
+  overflow-x: hidden;
   background-color: var(--bg);
   background-image:
     radial-gradient(circle at 10% 6%, rgba(179, 138, 76, 0.1), transparent 38%),
@@ -54,7 +56,7 @@ body {
   width: 100%;
   max-width: 780px;
   margin: 0 auto;
-  padding: 24px 16px 52px;
+  padding: clamp(18px, 4vw, 38px) clamp(12px, 3.5vw, 24px) 52px;
 }
 
 /* Header */
@@ -333,6 +335,14 @@ body.view-all .stepper-nav {
 }
 
 /* Fields */
+.field-grid {
+  margin-bottom: 16px;
+}
+
+.field-grid:last-child {
+  margin-bottom: 0;
+}
+
 .field-grid.two-col {
   display: grid;
   grid-template-columns: 1fr;
@@ -341,6 +351,7 @@ body.view-all .stepper-nav {
 
 .field-group {
   margin-bottom: 16px;
+  min-width: 0;
 }
 
 .field-grid .field-group:last-child,
@@ -644,6 +655,7 @@ input.is-invalid {
 
 .preview-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
@@ -657,6 +669,7 @@ input.is-invalid {
 }
 
 .compiled-textbox {
+  max-width: 100%;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.78rem;
   line-height: 1.45;
@@ -872,6 +885,21 @@ input.is-invalid {
 }
 
 @media (max-width: 520px) {
+  .form-card {
+    padding: 20px 16px;
+    border-radius: 16px;
+  }
+
+  .sub-box,
+  .event-card {
+    padding: 14px 12px;
+  }
+
+  .segmented span {
+    padding: 10px 8px;
+    font-size: 0.84rem;
+  }
+
   .form-actions {
     flex-direction: column-reverse;
     align-items: stretch;
@@ -881,14 +909,39 @@ input.is-invalid {
     width: 100%;
     margin-left: 0;
     justify-content: space-between;
+    flex-wrap: wrap;
   }
 
   .actions-right .primary-btn {
-    flex: 1;
+    flex: 1 1 180px;
+    white-space: normal;
+    text-align: center;
   }
 
-  .form-actions > .secondary-btn {
+  .form-actions > .secondary-btn,
+  .confirm-actions .primary-btn,
+  .confirm-actions .secondary-btn {
     width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .review-summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .actions-right {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .actions-right .primary-btn {
+    flex: none;
+    width: 100%;
+  }
+
+  .actions-right .text-link-btn {
+    text-align: center;
   }
 }
 
