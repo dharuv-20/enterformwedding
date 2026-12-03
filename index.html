@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royal Wedding Invitation — Client Details Form | Dhruv</title>
+  <meta name="description" content="Minimal client intake form for your custom Royal Wedding Invitation website. Curated by Dhruv (9996461616)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Top Brand Header -->
+    <header class="site-header">
+      <div class="brand-badge">
+        <span class="brand-ornament" aria-hidden="true">✦</span>
+        <span>Dhruv &bull; Wedding Invitation</span>
+        <span class="brand-ornament" aria-hidden="true">✦</span>
+      </div>
+
+      <h1 class="site-title">Royal Wedding Website</h1>
+      <p class="site-subtitle">
+        Share your celebration details below so we can craft your bespoke digital wedding invitation.
+        Everything optional can be left blank.
+      </p>
+
+      <div class="ornament-divider" aria-hidden="true">
+        <span class="divider-line"></span>
+        <svg class="divider-motif" viewBox="0 0 32 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 1L19.5 8L16 15L12.5 8L16 1Z" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M2 8H10M22 8H30" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+          <circle cx="16" cy="8" r="1.6" fill="currentColor"/>
+        </svg>
+        <span class="divider-line"></span>
+      </div>
+
+      <p id="liveCoupleBanner" class="live-couple-banner" hidden></p>
+
+      <div class="header-meta">
+        <a href="tel:+919996461616" class="contact-pill" aria-label="Call Dhruv at 9996461616">
+          <span aria-hidden="true">☎</span> Dhruv &bull; 9996461616
+        </a>
+        <a href="https://wa.me/919996461616" target="_blank" rel="noopener noreferrer" class="contact-pill" aria-label="Message Dhruv on WhatsApp">
+          <span aria-hidden="true">💬</span> WhatsApp Help
+        </a>
+        <button type="button" id="toggleViewBtn" class="ghost-pill" aria-pressed="false">
+          Show All Sections
+        </button>
+      </div>
+    </header>
+
+    <!-- Progress / Section Nav -->
+    <nav class="stepper-nav" aria-label="Form sections">
+      <div class="progress-meta">
+        <span id="stepStatusText">Step 1 of 7</span>
+        <span id="draftStatusText" class="draft-status">Auto-saved locally</span>
+      </div>
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <ol class="step-pills" id="stepPills">
+        <li><button type="button" class="step-pill is-active" data-step="0">1. Preferences</button></li>
+        <li><button type="button" class="step-pill" data-step="1">2. Couple</button></li>
+        <li><button type="button" class="step-pill" data-step="2">3. Card &amp; Family</button></li>
+        <li><button type="button" class="step-pill" data-step="3">4. Main Venue</button></li>
+        <li><button type="button" class="step-pill" data-step="4">5. Itinerary</button></li>
+        <li><button type="button" class="step-pill" data-step="5">6. Honor Rolls</button></li>
+        <li><button type="button" class="step-pill" data-step="6">7. Music &amp; Submit</button></li>
+      </ol>
+    </nav>
+
+    <!-- Main Form -->
+    <main>
+      <form id="weddingForm" novalidate>
+        <!-- STEP 1: BASIC WEBSITE PREFERENCES -->
+        <section class="form-card is-active" data-step-panel="0" aria-labelledby="sec1-title">
+          <div class="card-head">
+            <span class="step-kicker">Step 1 of 7</span>
+            <h2 id="sec1-title">Basic Website Preferences</h2>
+            <p class="card-desc">Choose how your invitation card should read and behave.</p>
+          </div>
+
+          <div class="field-group">
+            <label for="nameOrder">Name Order on Card <span class="opt">Optional</span></label>
+            <div class="chip-row" data-target="nameOrder" data-mode="swap-names">
+              <button type="button" class="chip" data-preset="bride-first">Bride &amp; Groom</button>
+              <button type="button" class="chip" data-preset="groom-first">Groom &amp; Bride</button>
+            </div>
+            <input type="text" id="nameOrder" name="nameOrder" placeholder="e.g., Tamanna &amp; Divesh  or  Divesh &amp; Tamanna" />
+          </div>
+
+          <div class="field-grid two-col">
+            <div class="field-group">
+              <span class="field-label">Hosting Side (Main Host) <span class="opt">Optional</span></span>
+              <div class="segmented" role="radiogroup" aria-label="Hosting Side">
+                <label><input type="radio" name="hostingSide" value="Bride's Family" /><span>Bride's Family</span></label>
+                <label><input type="radio" name="hostingSide" value="Groom's Family" /><span>Groom's Family</span></label>
+                <label><input type="radio" name="hostingSide" value="Both" /><span>Both</span></label>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">Languages Needed <span class="opt">Optional</span></span>
+              <div class="segmented" role="radiogroup" aria-label="Languages Needed">
+                <label><input type="radio" name="languagesNeeded" value="English Only" /><span>English Only</span></label>
+                <label><input type="radio" name="languagesNeeded" value="Hindi Only" /><span>Hindi Only</span></label>
+                <label><input type="radio" name="languagesNeeded" value="Both Toggle" /><span>Both Toggle</span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-grid two-col">
+            <div class="field-group">
+              <span class="field-label">Include RSVP Form Section? <span class="opt">Optional</span></span>
+              <div class="segmented" role="radiogroup" aria-label="Include RSVP Form Section">
+                <label><input type="radio" name="includeRsvp" value="Yes" /><span>Yes</span></label>
+                <label><input type="radio" name="includeRsvp" value="No" /><span>No</span></label>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">Include Sweet Request (Kids)? <span class="opt">Optional</span></span>
+              <div class="segmented" role="radiogroup" aria-label="Include Sweet Request Kids">
+                <label><input type="radio" name="includeSweetRequest" value="Yes" /><span>Yes</span></label>
+                <label><input type="radio" name="includeSweetRequest" value="No" /><span>No</span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="customLinkName">Custom Website Link Name <span class="opt">Optional</span></label>
+            <input type="text" id="customLinkName" name="customLinkName" placeholder="e.g., rahulwedspriya (for free URL)" />
+          </div>
+        </section>
+
+        <!-- STEP 2: COUPLE INFORMATION -->
+        <section class="form-card" data-step-panel="1" aria-labelledby="sec2-title">
+          <div class="card-head">
+            <span class="step-kicker">Step 2 of 7 &bull; Required Fields (*)</span>
+            <h2 id="sec2-title">Couple Information</h2>
+            <p class="card-desc">Please enter Bride's and Groom's full names to continue.</p>
+          </div>
+
+          <div class="field-grid two-col">
+            <div class="field-group">
+              <label for="brideFullName">Bride's Full Name <span class="req">*</span></label>
+              <input type="text" id="brideFullName" name="brideFullName" placeholder="e.g., Tamanna Sharma" required />
+            </div>
+            <div class="field-group">
+              <label for="groomFullName">Groom's Full Name <span class="req">*</span></label>
+              <input type="text" id="groomFullName" name="groomFullName" placeholder="e.g., Divesh Verma" required />
+            </div>
+          </div>
+
+          <div class="field-grid two-col">
+            <div class="field-group">
+              <label for="monogramInitials">Couple's Monogram Initials <span class="opt">Optional</span></label>
+              <input type="text" id="monogramInitials" name="monogramInitials" placeholder="e.g., T &amp; D" />
+            </div>
+            <div class="field-group">
+              <label for="weddingHashtag">Wedding Hashtag <span class="opt">Optional</span></label>
+              <input type="text" id="weddingHashtag" name="weddingHashtag" placeholder="e.g., #TamannaKiDivesh" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="weddingCityState">Wedding City &amp; State <span class="opt">Optional</span></label>
+            <input type="text" id="weddingCityState" name="weddingCityState" placeholder="e.g., Sirsa (Haryana)" />
+          </div>
+        </section>
+
+        <!-- STEP 3: DEVOTIONAL & FORMAL INVITATION CARD DETAILS -->
+        <section class="form-card" data-step-panel="2" aria-labelledby="sec3-title">
+          <div class="card-head">
+            <span class="step-kicker">Step 3 of 7</span>
+            <h2 id="sec3-title">Devotional &amp; Card Details</h2>
+            <p class="card-desc">Blessings, host parents, and family hometowns. Leave anything blank if not needed.</p>
+          </div>
+
+          <div class="field-group">
+            <label for="devotionalBlessing">Preferred Devotional Blessing <span class="opt">Optional</span></label>
+            <div class="chip-row" data-fill-target="devotionalBlessing">
+              <button type="button" class="chip" data-value="Shri Ganeshay Namah">Shri Ganeshay Namah</button>
+              <button type="button" class="chip" data-value="Radha Krishna">Radha Krishna</button>
+              <button type="button" class="chip" data-value="Ik Onkar">Ik Onkar</button>
+              <button type="button" class="chip" data-value="Om Namah Shivaya">Om Namah Shivaya</button>
+            </div>
+            <input type="text" id="devotionalBlessing" name="devotionalBlessing" placeholder="e.g., Shri Ganeshay Namah / Radha Krishna" />
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Include Heavenly Blessings of Grandparents? <span class="opt">Optional</span></span>
+            <div class="segmented" role="radiogroup" aria-label="Include Heavenly Blessings of Grandparents">
+              <label><input type="radio" name="includeGrandparents" value="Yes" /><span>Yes</span></label>
+              <label><input type="radio" name="includeGrandparents" value="No" /><span>No</span></label>
+            </div>
+          </div>
+
+          <div class="sub-box" id="grandparentsBox" hidden>
+            <p class="sub-box-title">Grandparents' Names <span class="opt">Optional</span></p>
+            <div class="field-grid two-col">
+              <div class="field-group">
+                <label for="brideGrandmother">Bride's Grandmother (Smt.)</label>
+                <input type="text" id="brideGrandmother" name="brideGrandmother" placeholder="Name" />
+              </div>
+              <div class="field-group">
+                <label for="brideGrandfather">Bride's Grandfather (Shri)</label>
+                <input type="text" id="brideGrandfather" name="brideGrandfather" placeholder="Name" />
+              </div>
+            </div>
+            <div class="field-grid two-col">
+              <div class="field-group">
+                <label for="groomGrandmother">Groom's Grandmother (Smt.)</label>
+                <input type="text" id="groomGrandmother" name="groomGrandmother" placeholder="Name" />
+              </div>
+              <div class="field-group">
+                <label for="groomGrandfather">Groom's Grandfather (Shri)</label>
+                <input type="text" id="groomGrandfather" name="groomGrandfather" placeholder="Name" />
+              </div>
+            </div>
+          </div>
+
+          <div class="sub-box">
+            <p class="sub-box-title">Host Parents (Inviter) <span class="opt">Optional</span></p>
+            <div class="field-grid two-col">
+              <div class="field-group">
+                <label for="hostMother">Mother (Smt.)</label>
+                <input type="text" id="hostMother" name="hostMother" placeholder="Mother's name" />
+              </div>
+              <div class="field-group">
+                <label for="hostFather">Father (Shri)</label>
+                <input type="text" id="hostFather" name="hostFather" placeholder="Father's name" />
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="invitationLine">Invitation Line Preference <span class="opt">Optional</span></label>
+              <div class="chip-row" data-fill-target="invitationLine">
+                <button type="button" class="chip" data-value="...cordially invite you to the wedding of their beloved daughter">Beloved Daughter</button>
+                <button type="button" class="chip" data-value="...cordially invite you to the wedding of their beloved son">Beloved Son</button>
+              </div>
+              <input type="text" id="invitationLine" name="invitationLine" placeholder="e.g., ...cordially invite you to the wedding of their beloved daughter / son" />
+            </div>
+          </div>
+
+          <div class="field-grid two-col">
+            <div class="sub-box">
+              <p class="sub-box-title">Bride's Parents &amp; Hometown <span class="opt">Optional</span></p>
+              <div class="field-group">
+                <label for="brideMother">Mother's Name (Smt.)</label>
+                <input type="text" id="brideMother" name="brideMother" placeholder="Mother's name" />
+              </div>
+              <div class="field-group">
+                <label for="brideFather">Father's Name (Shri)</label>
+                <input type="text" id="brideFather" name="brideFather" placeholder="Father's name" />
+              </div>
+              <div class="field-group">
+                <label for="brideHometown">Hometown / City</label>
+                <input type="text" id="brideHometown" name="brideHometown" placeholder="City / Town" />
+              </div>
+            </div>
+
+            <div class="sub-box">
+              <p class="sub-box-title">Groom's Parents &amp; Hometown <span class="opt">Optional</span></p>
+              <div class="field-group">
+                <label for="groomMother">Mother's Name (Smt.)</label>
+                <input type="text" id="groomMother" name="groomMother" placeholder="Mother's name" />
+              </div>
+              <div class="field-group">
+                <label for="groomFather">Father's Name (Shri)</label>
+                <input type="text" id="groomFather" name="groomFather" placeholder="Father's name" />
+              </div>
+              <div class="field-group">
+                <label for="groomHometown">Hometown / City</label>
+                <input type="text" id="groomHometown" name="groomHometown" placeholder="City / Town" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 4: MAIN WEDDING / RECEPTION DATE, TIMINGS & VENUE -->
+        <section class="form-card" data-step-panel="3" aria-labelledby="sec4-title">
+          <div class="card-head">
+            <span class="step-kicker">Step 4 of 7</span>
+            <h2 id="sec4-title">Main Wedding / Reception Details</h2>
+            <p class="card-desc">Key date, countdown time, and primary celebration venue.</p>
+          </div>
+
+          <div class="field-grid two-col">
+            <div class="field-group">
+              <label for="mainDayDate">Day &amp; Date <span class="opt">Optional</span></label>
+              <input type="text" id="mainDayDate" name="mainDayDate" placeholder="e.g., Friday, 11th December 2026" />
+            </div>
+            <div class="field-group">
+              <label for="countdownTargetTime">Countdown Target Time <span class="opt">Optional</span></label>
+              <input type="text" id="countdownTargetTime" name="countdownTargetTime" placeholder="e.g., 07:15 PM" />
+            </div>
+          </div>
+
+          <div class="sub-box">
+            <p class="sub-box-title">Timings to Display <span class="opt">Optional</span></p>
+            <div class="field-group">
+              <label for="timing1">Event 1 Timing (e.g. Baraat / Reception of Baraat)</label>
+              <input type="text" id="timing1" name="timing1" placeholder="e.g., Baraat Welcome — 07:00 PM" />
+            </div>
+            <div class="field-group">
+              <label for="timing2">Event 2 Timing (e.g. Phere / Hast Melap / Dinner)</label>
+              <input type="text" id="timing2" name="timing2" placeholder="e.g., Dinner — 08:00 PM | Phere — 10:30 PM" />
+            </div>
+            <div class="field-group">
+              <label for="timing3">Event 3 Timing <span class="opt">Optional</span></label>
+              <input type="text" id="timing3" name="timing3" placeholder="e.g., Vidaai — 05:00 AM" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="mainVenueName">Main Venue Name <span class="opt">Optional</span></label>
+            <input type="text" id="mainVenueName" name="mainVenueName" placeholder="e.g., Royal Heritage Resort" />
+          </div>
+
+          <div class="field-group">
+            <label for="mainVenueAddress">Main Venue Full Address <span class="opt">Optional</span></label>
+            <textarea id="mainVenueAddress" name="mainVenueAddress" rows="2" placeholder="Street, landmark, city, state, pin code"></textarea>
+          </div>
+
+          <div class="field-group">
+            <label for="mainVenueMaps">Main Venue Google Maps Link <span class="opt">Optional</span></label>
+            <input type="url" id="mainVenueMaps" name="mainVenueMaps" placeholder="https://maps.app.goo.gl/..." />
+          </div>
+        </section>
+
+        <!-- STEP 5: EVENT ITINERARY -->
+        <section class="form-card" data-step-panel="4" aria-labelledby="sec5-title">
+          <div class="card-head">
+            <span class="step-kicker">Step 5 of 7</span>
+            <h2 id="sec5-title">Event Itinerary</h2>
+            <p class="card-desc">Edit, add, or remove ceremonies as needed. Blank fields stay blank.</p>
+          </div>
+
+          <div id="eventsContainer" class="events-stack"></div>
+
+          <button type="button" id="addEventBtn" class="secondary-btn add-event-btn">
+            + Add Another Event
+          </button>
+        </section>
+
+        <!-- STEP 6: FAMILY HONOR ROLLS (FOOTER SECTIONS) -->
+        <section class="form-card" data-step-panel="5" aria-labelledby="sec6-title">
+          <div class="card-head">
+            <span class="step-kicker">Step 6 of 7 &bull; Host Contact Required (*)</span>
+            <h2 id="sec6-title">Family Honor Rolls &amp; Contacts</h2>
+            <p class="card-desc">Add family honor names (optional) and main host contact details to continue.</p>
+          </div>
+
+          <div class="field-group">
+            <label for="warmWelcome">Warm Welcome (Swagatatur) <span class="opt">Optional</span></label>
+            <textarea id="warmWelcome" name="warmWelcome" rows="2" placeholder="Names of parents &amp; close elders"></textarea>
+          </div>
+
+          <div class="field-grid two-col">
+            <div class="field-group">
+              <label for="samdhiPariwar">Samdhi Pariwar (In-laws) <span class="opt">Optional</span></label>
+              <input type="text" id="samdhiPariwar" name="samdhiPariwar" placeholder="Family / elders names" />
+            </div>
+            <div class="field-group">
+              <label for="maternalBlessings">Maternal Blessings (Nanera) <span class="opt">Optional</span></label>
+              <input type="text" id="maternalBlessings" name="maternalBlessings" placeholder="e.g., Sharma Pariwar / Mama-Mami names" />
+            </div>
+          </div>
+
+          <div class="field-group" id="sweetRequestGroup">
+            <label for="sweetRequest">Sweet Request (Bal Manuhar) <span class="opt">Optional</span></label>
+            <input type="text" id="sweetRequest" name="sweetRequest" placeholder="Kids' names (Leave blank if not needed)" />
+          </div>
+
+          <div class="field-group">
+            <label for="specialRequest">Special Request &amp; Hospitality <span class="opt">Optional</span></label>
+            <input type="text" id="specialRequest" name="specialRequest" placeholder="Key coordinators' names" />
+          </div>
+
+          <div class="sub-box">
+            <p class="sub-box-title">Host Contact Details</p>
+            <div class="field-grid two-col">
+              <div class="field-group">
+                <label for="contact1Name">Contact 1 (Main Host) Name <span class="req">*</span></label>
+                <input type="text" id="contact1Name" name="contact1Name" placeholder="Host name" required />
+              </div>
+              <div class="field-group">
+                <label for="contact1No">Contact 1 Number <span class="req">*</span></label>
+                <input type="tel" id="contact1No" name="contact1No" placeholder="10-digit mobile number" required />
+              </div>
+            </div>
+            <div class="field-grid two-col">
+              <div class="field-group">
+                <label for="contact2Name">Contact 2 (Co-Host) Name <span class="opt">Optional</span></label>
+                <input type="text" id="contact2Name" name="contact2Name" placeholder="Co-host name" />
+              </div>
+              <div class="field-group">
+                <label for="contact2No">Contact 2 Number <span class="opt">Optional</span></label>
+                <input type="tel" id="contact2No" name="contact2No" placeholder="Mobile number" />
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="whatsappRsvp">WhatsApp Number for RSVPs <span class="opt">Optional</span></label>
+              <div class="input-prefix-wrap">
+                <span class="input-prefix">+91</span>
+                <input type="tel" id="whatsappRsvp" name="whatsappRsvp" placeholder="WhatsApp number (if RSVP enabled)" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 7: MUSIC & CUSTOM QUOTE + SUBMIT -->
+        <section class="form-card" data-step-panel="6" aria-labelledby="sec7-title">
+          <div class="card-head">
+            <span class="step-kicker">Step 7 of 7 &bull; Final Step</span>
+            <h2 id="sec7-title">Music, Quote &amp; Submit</h2>
+            <p class="card-desc">Add a background song or favorite quote, review your summary, and submit.</p>
+          </div>
+
+          <div class="field-grid two-col">
+            <div class="field-group">
+              <label for="backgroundSong">Background Song Name / Audio <span class="opt">Optional</span></label>
+              <input type="text" id="backgroundSong" name="backgroundSong" placeholder="Song name or YouTube / audio link" />
+            </div>
+            <div class="field-group">
+              <label for="songStartTime">Exact Start Time (mm:ss) <span class="opt">Optional</span></label>
+              <input type="text" id="songStartTime" name="songStartTime" placeholder="e.g., 0:20" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="momentsQuote">Moments Section Quote <span class="opt">Optional</span></label>
+            <textarea id="momentsQuote" name="momentsQuote" rows="2" placeholder='e.g., "A moment captured in time..."'></textarea>
+          </div>
+
+          <!-- Quick Review Summary Strip -->
+          <div class="review-summary-grid" id="reviewSummaryGrid"></div>
+
+          <!-- Single Textbox Compiled Entry -->
+          <div class="preview-panel">
+            <div class="preview-bar">
+              <span>Single-Entry Template (Pushed to Form)</span>
+              <button type="button" id="togglePreviewBtn" class="text-link-btn">Preview Text</button>
+            </div>
+            <div id="previewBoxWrap" class="preview-box-wrap" hidden>
+              <textarea id="compiledSummaryBox" class="compiled-textbox" readonly rows="14" aria-label="Compiled single text box for Google Form"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- Validation Banner -->
+        <p id="formError" class="form-error" role="alert" hidden></p>
+
+        <!-- Navigation & Submit Bar -->
+        <div class="form-actions">
+          <button type="button" id="prevBtn" class="secondary-btn" hidden>&larr; Previous</button>
+          <div class="actions-right">
+            <button type="button" id="clearDraftBtn" class="text-link-btn">Clear Form</button>
+            <button type="button" id="nextBtn" class="primary-btn">Next Step &rarr;</button>
+            <button type="submit" id="submitBtn" class="primary-btn submit-btn" hidden disabled>Submit Wedding Details ✦</button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Success / Confirmation View -->
+      <section id="confirmationCard" class="form-card confirmation-card" hidden aria-live="polite">
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <h2 id="confirmTitle">Wedding Details Submitted</h2>
+        <p id="confirmMessage" class="card-desc">
+          Thank you! Your wedding invitation details have been formatted and submitted cleanly.
+        </p>
+
+        <div class="confirm-actions">
+          <button type="button" id="copySummaryBtn" class="primary-btn">Copy Formatted Details</button>
+          <a id="whatsappDhruvBtn" class="secondary-btn" target="_blank" rel="noopener noreferrer">
+            Send on WhatsApp to Dhruv
+          </a>
+          <button type="button" id="downloadTxtBtn" class="secondary-btn">Download .txt</button>
+        </div>
+
+        <details class="submitted-details">
+          <summary>View Submitted Single-Entry Text</summary>
+          <pre id="submittedPreviewPre"></pre>
+        </details>
+
+        <div class="confirm-footer">
+          <button type="button" id="editAgainBtn" class="text-link-btn">Edit Details</button>
+          <button type="button" id="newEntryBtn" class="text-link-btn">Start New Form</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Branding -->
+    <footer class="site-footer">
+      <p class="footer-brand">Dhruv &bull; Wedding Invitation</p>
+      <p class="footer-contact">
+        For assistance or custom requests:
+        <a href="tel:+919996461616">Dhruv &mdash; 9996461616</a>
+      </p>
+    </footer>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
